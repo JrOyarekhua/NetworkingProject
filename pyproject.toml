@@ -1,0 +1,10 @@
+[project]
+name = "networkingproject"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "paho-mqtt>=2.2.0",
+    "python-dotenv>=1.2.4",
+]
