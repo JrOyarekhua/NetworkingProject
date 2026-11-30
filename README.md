@@ -65,7 +65,7 @@ Planned settings: QoS 1 on both hops, persistent sessions, and sequence numbers 
 
 - [x] Config loading (`config.py`)
 - [x] CSV logger (`logger.py`)
-- [ ] Sender (`sender.py`), in progress
+- [x] Sender (`sender.py`)
 - [ ] Receiver
 - [ ] Analysis / classification
 - [ ] Cloud broker choice (researching HiveMQ)
