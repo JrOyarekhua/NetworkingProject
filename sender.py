@@ -12,16 +12,17 @@ import json
 logging.basicConfig(level=logging.DEBUG)
 
 parser = argparse.ArgumentParser()
+parser.add_argument('name',help='the run name used for the log file')
 parser.add_argument("-c","--count", type=int,required=True, help="the number of messages to send")
 parser.add_argument("-r","--rate", type=int,required=True, help="the rate at which messages are sent")
 parser.add_argument("--cloud", action='store_true', help="configure wether to connect to cloud or local broker")
 args = parser.parse_args()
 
-COUNT,RATE,CLOUD = args.count, args.rate, args.cloud
+COUNT,RATE,CLOUD,NAME = args.count, args.rate, args.cloud, args.name
 settings = Config.load_config(cloud=CLOUD)
 
 MSG_LIST = ['LIGHT_ON','LIGHT_OF']
-logger = Logger(path=Path(__file__).parent.resolve(),run='test')
+logger = Logger(path=Path(__file__).parent.resolve(),run=NAME)
 
 def on_connect(client, userdata, flags, reason_code, properties):
     print('publisher is connected')

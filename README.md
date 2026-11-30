@@ -50,11 +50,19 @@ Planned settings: QoS 1 on both hops, persistent sessions, and sequence numbers 
 
 4. **Apply the network condition** (normal, degraded or offline).
 
+5. **Run the reciever**, start the reciever to be able to listed to messages the sender publishes 
+
+   ```bash
+   python reciever.py <name>      
+   ```
+
+   (Use `uv run reciever.py ...` if you installed with uv.)
+
 5. **Run the sender**, using the same count and rate for every run:
 
    ```bash
-   python sender.py --count <messages> --rate <rate>           # local broker
-   python sender.py --count <messages> --rate <rate> --cloud   # cloud broker
+   python sender.py <name> --count <messages> --rate <rate>           # local broker
+   python sender.py <name> --count <messages> --rate <rate> --cloud   # cloud broker
    ```
 
    (Use `uv run sender.py ...` if you installed with uv.)
@@ -66,7 +74,7 @@ Planned settings: QoS 1 on both hops, persistent sessions, and sequence numbers 
 - [x] Config loading (`config.py`)
 - [x] CSV logger (`logger.py`)
 - [x] Sender (`sender.py`)
-- [ ] Receiver
+- [x] Receiver
 - [ ] Analysis / classification
-- [ ] Cloud broker choice (researching HiveMQ)
+- [x] Cloud broker choice (ec2 hosted container)
 - [ ] Degraded-condition values

@@ -11,13 +11,14 @@ import json
 logging.basicConfig(level=logging.DEBUG)
 
 parser = argparse.ArgumentParser()
+parser.add_argument('name',help='the run name used for the log file')
 parser.add_argument("--cloud", action='store_true', help="connect to cloud or local")
 args = parser.parse_args()
 
-CLOUD = args.cloud
+CLOUD,NAME = args.cloud, args.name
 settings = Config.load_config(cloud=CLOUD)
 
-logger = Logger(path=Path(__file__).parent.resolve(), run='test_receiver')
+logger = Logger(path=Path(__file__).parent.resolve(), run=NAME)
 
 def on_connect(client, userdata, flags, reason_code, properties):
     print('receiver is connected')
