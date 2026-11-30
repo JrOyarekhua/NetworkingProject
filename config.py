@@ -6,8 +6,7 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
 
-SEND_TOPIC = "proj/send"
-ECHO_TOPIC = "proj/echo"
+SEND_TOPIC = "proj/light"
 
 
 @dataclass

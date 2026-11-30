@@ -6,7 +6,6 @@ from pathlib import Path
 
 class EventType(StrEnum):
     SEND = "send"
-    ECHO = "echo"
     ARRIVAL = "arrival"
 
 
@@ -28,9 +27,9 @@ class Logger:
         self.file: Path = Path(path) / f"{run}.csv"
 
         self.file.parent.mkdir(parents=True, exist_ok=True)
-        if not self.file.exists():
-            with self.file.open("w", newline="") as f:
-                csv.writer(f).writerow(HEADER)
+        # "w" truncates any existing file, so every run starts clean
+        with self.file.open("w", newline="") as f:
+            csv.writer(f).writerow(HEADER)
 
     def log(self, event: Event) -> None:
         with self.file.open("a", newline="") as f:
